@@ -6,3 +6,9 @@ process the different messages in the same way. rl no common way to process a me
 IT maintenance cost. code issue and bugs.
 
 early termination of a code is an exception
+
+multithread
+
+copy a message
+
+codec support
