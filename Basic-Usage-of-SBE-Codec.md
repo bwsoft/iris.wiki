@@ -4,7 +4,7 @@
 * [Brief Introduction to the SBE Codec Structure] (#introduction)
 * [Create a SBE XML Schema] (#schema)
 * [Obtain GroupObject] (#groupobj)
-* [Manipulating Fields] (#fields)
+* [Manipulating Fields via Group Object] (#fields)
 
 The illustration of the usage of the codec is based upon the sample SBE XML template. There is a brief explanation on this sample XML. One needs to be familiar with the XML template before continuing. 
 
@@ -84,4 +84,16 @@ At any moment, one can always obtain the JSON representation of the message defi
 ```
 
 <a name="fields"/>
-## Manipulating Fields
+## Manipulating Fields via GroupObject
+
+The main methods in GroupObject are 
+
+* setNumber/getNumber - to set or obtain a number to/from a number field
+* setNumbers/getNumbers - to set or obtain a number array to/from a number field
+* setBytes/getBytes - to set or obtain byte array to/from a field
+
+There are other methods for better performance and convenient purpose. Refer to the [_GroupObject_](http://bwsoft.github.io/iris/doc/com/bwsoft/iris/message/GroupObject.html) API reference for more details. 
+
+### Set Values 
+
+### Add a Row to a Repeating Group
