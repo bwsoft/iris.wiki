@@ -5,10 +5,15 @@
 * [Create a SBE XML Schema] (#schema)
 * [Obtain GroupObject] (#groupobj)
 * [Manipulating Fields via Group Object] (#fields)
-** [Set Values For Various Fields] (#setvalues)
-** [Add/Delete a Row in a Repeating Group via GroupObjectArray] (#modifygroup)
-** [Get Values for Various Fields] (#getvalues)
-** [Get Values for a Field in a Group] (#getgroup)
+    * [Set Values For Various Fields] (#setvalues)
+        * [Set up a number field] (#setnumberfield)
+        * [Set up an enum field] (#setenumfield)
+        * [Set up an array field] (#setarrayfield)
+        * [Set up a bit set field] (#setsetfield)
+        * [Set up a composite field] (#setcompositefield)
+    * [Add/Delete a Row in a Repeating Group via GroupObjectArray] (#modifygroup)
+    * [Get Values for Various Fields] (#getvalues)
+    * [Get Values for a Field in a Group] (#getgroup)
 
 The illustration of the usage of the codec is based upon [the sample SBE XML template](https://github.com/bwsoft/iris/blob/master/sample/src/main/resources/example-schema.xml). There is a brief [explanation](https://github.com/bwsoft/iris/wiki/Brief-Introduction-on-SBE) on this sample XML. One needs to be familiar with the XML template before continuing. 
 
@@ -100,6 +105,73 @@ There are other methods for better performance and convenient purpose. Refer to 
 
 <a name="setvalues"/>
 ### Set Values For Various Fields
+
+```
+		// create the SBE message for Car
+		GroupObject msgObj = schema.createSbeBuffer(1, buffer, offset);
+		System.out.println("Empty message: "+MessageUtil.toJsonString(msgObj));
+```
+<a name="setnumberfield"/>
+#### Set up a number field
+
+```
+/* Code continues from previous */		
+		// Field: serialNumber - set up a number field of uint64
+		msgObj.setNumber(msgObj.getField((short) 1), 1234567); 
+
+		// Field: modelYear - set up a number field of unit16
+		msgObj.setNumber(msgObj.getField((short) 2), 2016); 
+
+		// Field: available - set up an enum of type uint8
+		msgObj.setNumber(msgObj.getField((short) 3), BooleanType.TRUE.value()); 
+```
+
+<a name="setenumfield/>
+### Set up an enum
+```
+/* Code continues from previous */		
+
+		// Field: code - set up an enum of type char. Model is an Enum.
+ 		msgObj.setChar(msgObj.getField((short) 4),Model.C.value()); 
+```
+<a name="setarrayfield"/>
+### Set up an array field
+```
+/* Code continues from previous */		
+
+		// Field: somenumber - set up a number array of type int[5]
+		Integer[] someNumbers = {1,2,10,4,5};
+		msgObj.setNumbers(msgObj.getField((short) 5), someNumbers, 0, 5); 
+
+		// Field: vehicleCode - set up a char array of char[6].
+		char[] vehicleCode = {'m','y','c','o','d','e'}; 
+		msgObj.setChars(msgObj.getField((short) 6), vehicleCode, 0, 6); 
+```
+<a name="setsetfield"/>
+### Set up a bit set field
+```
+/* Code continues from previous */		
+		
+		// Field: extra - set up a bitset of uint8
+		BitSet bitSet = new BitSet();
+		bitSet.set(0);
+		bitSet.set(2);
+		byte value = bitSet.toByteArray()[0];
+		msgObj.setByte(msgObj.getField((short) 7), value);
+```
+<a name="setcompositefield"/>
+### Set up a composite field
+```
+/* Code continues from previous */		
+		
+		// Field: engine - set up a composite field. Ignore all constant fields.
+		Group engine = (Group) msgObj.getField((short) 8);
+		msgObj.setNumber(engine.getField((short) 0), 1500); // Field: capacity - the first field in the composite field 
+		msgObj.setNumber(engine.getField((short) 1), 6); // Field: numCylinders - the second field in the composite
+		// Jump to the 3rd field to skip the constant field. 
+		char[] manufactureCode = {'V','T','I'};
+		msgObj.setChars(engine.getField((short) 3), manufactureCode, 0, 3); // Field: manufactureCode - the third field in the composite.
+```
 
 <a name="modifygroup"/>
 ### Add/Delete a Row in a Repeating Group via GroupObjectArray
