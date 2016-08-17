@@ -15,6 +15,9 @@
     * [Add/Delete a Row in a Repeating Group via GroupObjectArray] (#modifygroup)
     * [Get Values for Various Fields] (#getvalues)
     * [Get Values for a Field in a Group] (#getgroup)
+* [Using Codec on One or Multiple Threads] (#thread)
+* [Performance Consideration] (#performance)
+* [Compare Different SBE Codec] (#comparison)
 
 The illustration of the usage of the codec is based upon [the sample SBE XML template](https://github.com/bwsoft/iris/blob/master/sample/src/main/resources/example-schema.xml). There is a brief [explanation](https://github.com/bwsoft/iris/wiki/Brief-Introduction-on-SBE) on this sample XML. One needs to be familiar with the XML template before continuing. 
 
@@ -233,3 +236,10 @@ A row in a GroupObjectArray can be deleted by
 
 <a name="getgroup"/>
 ### Get Values for a Field in a Group
+
+## Using Codec on One or Multiple Threads <a name="thread"/>
+
+### Performance Consideration <a name="performance"/>
+
+### Compare Different SBE Codec <a name="comparison"/>
+
