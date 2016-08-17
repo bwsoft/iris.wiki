@@ -125,8 +125,7 @@ There are other methods for better performance and convenient purpose. Refer to 
 		// Field: available - set up an enum of type uint8
 		msgObj.setNumber(msgObj.getField((short) 3), BooleanType.TRUE.value()); 
 ```
-
-<a name="setenumfield/>
+<a name="setenumfield"/>
 ### Set up an enum
 ```
 /* Code continues from previous */		
