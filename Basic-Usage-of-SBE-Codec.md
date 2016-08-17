@@ -1,7 +1,10 @@
 ##Content
-[Maven Dependency](#maven-dependency)
 
-[Brief Introduction to the SBE Codec Structure] (#introduction)
+* [Maven Dependency](#maven-dependency)
+* [Brief Introduction to the SBE Codec Structure] (#introduction)
+* [Create a SBE XML Schema] (#schema)
+* [Obtain GroupObject] (#groupobj)
+* [Manipulating Fields] (#fields)
 
 The illustration of the usage of the codec is based upon the sample SBE XML template. There is a brief explanation on this sample XML. One needs to be familiar with the XML template before continuing. 
 
@@ -21,9 +24,7 @@ To use the codec, the following dependency needs to be added to the pom file
 <a name="introduction"/>
 ## Brief Introduction to the SBE Codec Structure
 
-There are two main interfaces in the SBE codec. One is the [_Message_](http://bwsoft.github.io/iris/doc/com/bwsoft/iris/message/Message.html) which describes the SBE message structure. Another is the [_GroupObject_](http://bwsoft.github.io/iris/doc/com/bwsoft/iris/message/GroupObject.html) which allows the access to a section of a message to obtain or set values of fields. 
-
-A helper class, [_SBEMessageSchema_](http://bwsoft.github.io/iris/doc/com/bwsoft/iris/message/SBEMessageSchema.html), allows the creation of the [_Message_](http://bwsoft.github.io/iris/doc/com/bwsoft/iris/message/Message.html) from a SBE XML template or wrap(decode)/create(encode) a SBE message based upon a java byte array or a ByteBuffer.
+The codec is structured to follow the SBE message structure. It contains a [_SBEMessageSchema_](http://bwsoft.github.io/iris/doc/com/bwsoft/iris/message/SBEMessageSchema.html) that defines a set of related messages. The structure of each message within a schema is described by an interface, [_Message_](http://bwsoft.github.io/iris/doc/com/bwsoft/iris/message/Message.html). A [_GroupObject_](http://bwsoft.github.io/iris/doc/com/bwsoft/iris/message/GroupObject.html) is introduced to access a section of a message to obtain/set values of fields. The  [_GroupObject_](http://bwsoft.github.io/iris/doc/com/bwsoft/iris/message/GroupObject.html) is created from a [_SBEMessageSchema_](http://bwsoft.github.io/iris/doc/com/bwsoft/iris/message/SBEMessageSchema.html) by wrapping an existing SBE message buffer or by creating an empty SBE message to a given java byte array or ByteBuffer.
 
 The typical usage of the codec involves the following steps:
 
@@ -32,3 +33,55 @@ The typical usage of the codec involves the following steps:
 2. use a wrap call from [_SBEMessageSchema_](http://bwsoft.github.io/iris/doc/com/bwsoft/iris/message/SBEMessageSchema.html) to wrap a java byte array or a ByteBuffer to obtain a [_GroupObject_](http://bwsoft.github.io/iris/doc/com/bwsoft/iris/message/GroupObject.html) to parse/modify an existing SBE meesage.
 
 2. or use a create call from [_SBEMessageSchema_](http://bwsoft.github.io/iris/doc/com/bwsoft/iris/message/SBEMessageSchema.html) to alternatively build a SBE message in a given java byte array or ByteBuffer. The create call returns a [_GroupObject_](http://bwsoft.github.io/iris/doc/com/bwsoft/iris/message/GroupObject.html) that is to set various fields in the message. 
+
+<a name="schema"/>
+## Create a SBE XML Template
+
+The following piece of code loads all message definitions from the XML schema. In this particular example, the schema contains one message of Car with the message template ID of 1.
+
+```
+                // turn off the safe mode for better performance
+		SBEMessageSchema.configSafeMode(false);
+
+                // Typically the schema is created during the initialization with a _final_ modification. 
+		SBEMessageSchema schema = null;
+		try {
+			schema = SBEMessageSchema.createSBESchema("src/main/resources/example-schema.xml");
+		} catch (Exception e) {
+			e.printStackTrace();
+		} 
+```
+
+<a name="groupobj"/>
+## Obtain GroupObject 
+
+To create an empty message, use
+
+```
+                // buffer can be direct
+		ByteBuffer buffer = ByteBuffer.allocateDirect(1028);
+
+		// create the SBE message for Car. The template ID for Car is 1
+		GroupObject msgObj = schema.createSbeBuffer(1, buffer, offset);
+```
+
+To wrap an existing message, use
+
+```
+		// wrap the SBE message
+		GroupObject msgObj = schema.wrapSbeBuffer(buffer, offset);
+
+                // print out the message type
+		System.out.println("The message template Id: "+msgObj.getDefinition().getID());
+
+```
+
+At any moment, one can always obtain the JSON representation of the message definition and the message by using [MessageUtil](http://bwsoft.github.io/iris/doc/com/bwsoft/iris/util/MessageUtil.html). But be aware of the performance impact of these calls. They cannot be invoked in the mission critical section. 
+
+```
+		System.out.println("The message definition is: "+MessageUtil.toJsonString(msgObj.getDefinition()));
+		System.out.println("The message is: "+MessageUtil.toJsonString(msgObj));
+```
+
+<a name="fields"/>
+## Manipulating Fields
