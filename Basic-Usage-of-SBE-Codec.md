@@ -5,10 +5,14 @@
 * [Create a SBE XML Schema] (#schema)
 * [Obtain GroupObject] (#groupobj)
 * [Manipulating Fields via Group Object] (#fields)
+** [Set Values For Various Fields] (#setvalues)
+** [Add/Delete a Row in a Repeating Group via GroupObjectArray] (#modifygroup)
+** [Get Values for Various Fields] (#getvalues)
+** [Get Values for a Field in a Group] (#getgroup)
 
-The illustration of the usage of the codec is based upon the sample SBE XML template. There is a brief explanation on this sample XML. One needs to be familiar with the XML template before continuing. 
+The illustration of the usage of the codec is based upon [the sample SBE XML template](https://github.com/bwsoft/iris/blob/master/sample/src/main/resources/example-schema.xml). There is a brief [explanation](https://github.com/bwsoft/iris/wiki/Brief-Introduction-on-SBE) on this sample XML. One needs to be familiar with the XML template before continuing. 
 
-A sample java code is available here. 
+A sample java code is available [here](https://github.com/bwsoft/iris/blob/master/sample/src/main/java/com/bwsoft/iris/sample/Car.java). It demonstrates on how to create SBE message schema and use it to encode/decode a SBE message.
 
 <a name="maven-dependency"/> 
 ## Maven Dependency
@@ -94,6 +98,14 @@ The main methods in GroupObject are
 
 There are other methods for better performance and convenient purpose. Refer to the [_GroupObject_](http://bwsoft.github.io/iris/doc/com/bwsoft/iris/message/GroupObject.html) API reference for more details. 
 
-### Set Values 
+<a name="setvalues"/>
+### Set Values For Various Fields
 
-### Add a Row to a Repeating Group
+<a name="modifygroup"/>
+### Add/Delete a Row in a Repeating Group via GroupObjectArray
+
+<a name="getvalues"/>
+### Get Values for Various Fields
+
+<a name="getgroup"/>
+### Get Values for a Field in a Group
