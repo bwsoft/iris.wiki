@@ -11,7 +11,7 @@
         * [Set up an array field] (#setarrayfield)
         * [Set up a bit set field] (#setsetfield)
         * [Set up a composite field] (#setcompositefield)
-        * [Set data, aka raw, field] (#setrawfield)
+        * [Set up a data, aka raw, field] (#setrawfield)
     * [Add/Delete a Row in a Repeating Group via GroupObjectArray] (#modifygroup)
     * [Get Values for Various Fields] (#getvalues)
     * [Get Values for a Field in a Group] (#getgroup)
