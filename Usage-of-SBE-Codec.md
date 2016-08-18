@@ -14,6 +14,13 @@
         * [Set up a data, aka raw, field] (#setrawfield)
     * [Add/Delete a Row in a Repeating Group via GroupObjectArray] (#modifygroup)
     * [Get Values for Various Fields] (#getvalues)
+        * [Get value from a number field] (#getnumberfield)
+        * [Get value from an enum field (#getenumfield)
+        * [Get value from an array field] (#getarrayfield)
+        * [Get value from a bitset field] (#getsetfield)
+        * [Get value for a composite field] (#getcompositefield)
+        * [Get value from a raw field] (#getrawfield)
+        * [Get value from a constant field] (#getconstantfield)
     * [Get Values for a Field in a Group] (#getgroup)
 * [Using Codec on One or Multiple Threads] (#thread)
 * [Performance Consideration] (#performance)
@@ -105,7 +112,7 @@ The main methods in GroupObject are
 * setNumbers/getNumbers - to set or obtain a number array to/from a number field
 * setBytes/getBytes - to set or obtain byte array to/from a field
 
-There are other methods for better performance and convenient purpose. Refer to the [_GroupObject_](http://bwsoft.github.io/iris/doc/com/bwsoft/iris/message/GroupObject.html) API reference for more details. 
+There are other methods for better performance and convenient purpose. All setters and getters can be used simultaneously, that is, values can be retrieved while being set, or vice versa. It can be useful in a message gateway that is forwarding messages received to another network with some modifications. Refer to the [_GroupObject_](http://bwsoft.github.io/iris/doc/com/bwsoft/iris/message/GroupObject.html) API reference for more details. 
 
 <a name="setvalues"/>
 ### Set Values For Various Fields
@@ -233,6 +240,93 @@ A row in a GroupObjectArray can be deleted by
 
 <a name="getvalues"/>
 ### Get Values for Various Fields
+
+```
+		// assume to read fields from an existing SBE message. It is also ok if the GroupObject is obtained by a creating call and the fields are being set before read.
+		GroupObject msgObj = schema.wrapSbeBuffer(buffer, offset);
+		System.out.println("The message template Id: "+msgObj.getDefinition().getID());
+		System.out.println("The message is: "+MessageUtil.toJsonString(msgObj));
+```
+#### Get value from a number field <a name="getnumberfield"/>
+```
+/* Code continues from previous */		
+
+		// Field: modelYear - get a number field of unit16
+		System.out.println("Field: modelYear, Value: " + msgObj.getNumber(msgObj.getField((short) 2))); 
+```
+#### Get value from an enum field <a name="getenumfield"/>
+```
+/* Code continues from previous */		
+
+		// Field: available - get an enum of type uint8
+		// Option 1: to get its value
+		Number availableValue = msgObj.getNumber(msgObj.getField((short) 3)); 
+		// Option 2: to get its name, but slower in performance due to a Hashmap lookup.
+		String availableEnumName = msgObj.getEnumName(msgObj.getField((short) 3)); 
+		System.out.println("Field: available, Enum Value: "+availableValue.shortValue()+", Enum Name: "+availableEnumName);
+```
+#### Get value from an array field <a name="getarrayfield"/>
+```
+/* Code continues from previous */		
+
+		// Field: someNumbers - get a number array
+		Integer[] someNumbers = new Integer[5];
+		msgObj.getNumbers(msgObj.getField((short) 5), someNumbers, 0, 5);
+		System.out.print("Field: someNumbers, Value: ");
+		for( int i = 0; i < someNumbers.length; i ++ ) {
+			System.out.format("%d ", someNumbers[i]);
+		}
+		System.out.println();
+```
+#### Get value from a bitset field <a name="getsetfield"/>
+```
+/* Code continues from previous */		
+
+		// Field: extra - get a bit choice field
+		// Option 1: to get its value
+		Number extraValue = msgObj.getNumber(msgObj.getField((short) 7));
+		// Option 2: to get the bit set of all options (slower)
+		boolean sunRoof = msgObj.isSet(msgObj.getField((short) 7), "sunRoof");
+		boolean sportsPack = msgObj.isSet(msgObj.getField((short) 7), "sportsPack");
+		boolean cruiseControl = msgObj.isSet(msgObj.getField((short) 7), "cruiseControl");
+		System.out.println("Field: extra, Value: "+extraValue.intValue()+", sunRoof? "+sunRoof+", sportsPack? "+sportsPack+" ,cruiseControl? "+cruiseControl);
+```
+#### Get value for a composite field <a name="getcompositefield"/>
+```
+/* Code continues from previous */		
+
+		// Field: engine - get a composite field
+		Group engine = (Group) msgObj.getField((short) 8);
+                // Field: capacity - the first field in the composite field 
+		Number capacity = msgObj.getNumber(engine.getField((short) 0)); 
+                // Field: numCylinders - the second field in the composite
+		Number numCylinders = msgObj.getNumber(engine.getField((short) 1)); 
+                // Field: maxRpm, a constant field.
+		String maxRpm = msgObj.getString(engine.getField((short) 2));  
+                // Field: manufactureCode - the third field in the composite.
+		char[] manufactureCode = new char[128];
+		msgObj.getChars(engine.getField((short) 3), manufactureCode, 0, 128); 
+		String fuel = msgObj.getString(engine.getField((short) 4));
+		System.out.println("Field: engine, Value: capacity="+capacity.shortValue()
+		+", numCylinders="+numCylinders.shortValue()
+		+", maxRpm="+maxRpm
+		+",manufactureCode="+new String(manufactureCode).trim()
+		+",fuel="+fuel);
+```
+#### Get value from a raw field <a name="getrawfield"/>
+```
+/* Code continues from previous */		
+
+                // A larger array can be used to retrieve value from raw field or one can find out the size first
+                int rawSize = msgObj.getSize(msgObj.getField((short) 18));
+
+		// Field: model - get a raw field
+		byte[] model = new byte[10];
+		msgObj.getBytes(msgObj.getField((short) 18), model, 0, model.length);
+		System.out.println("Field: model, Value: "+new String(model));
+```
+#### Get value from a constant field <a name="getconstantfield"/>
+For a constant field, always use the getString(Field) method of the GroupObject.
 
 <a name="getgroup"/>
 ### Get Values for a Field in a Group
