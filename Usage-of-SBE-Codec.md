@@ -330,6 +330,27 @@ For a constant field, always use the getString(Field) method of the GroupObject.
 
 <a name="getgroup"/>
 ### Get Values for a Field in a Group
+For a group, one has to obtain its GroupObjectArray by calling getGroupArray(Field). After that a GroupObject can be obtained.
+```
+/* Code continues from previous */		
+
+		// Field: performanceFigures - get a repeating group
+		GroupObjectArray performanceFigures = msgObj.getGroupArray(msgObj.getField((short) 12));
+                // get the first row
+		GroupObject performanceFigure = performanceFigures.getGroupObject(0); 
+                // get fields in the first row
+		Number octaneRating = performanceFigure.getNumber(performanceFigure.getField((short) 13));
+		System.out.println("Field: performanceFigures[0].octaneRating, Value: "+octaneRating.intValue());
+
+		// Field: acclerations - a nested repeating group
+		GroupObjectArray acclerations = performanceFigure.getGroupArray(performanceFigure.getField((short) 14));
+                // get first row in acceleration
+		GroupObject accleration = acclerations.getGroupObject(0);
+                // get fields from the first row in the acceleration
+		Number mph = accleration.getNumber(accleration.getField((short) 15));
+		Number seconds = accleration.getNumber(accleration.getField((short) 16));
+		System.out.println("Field: performanceFigures[0].accleration[0], Value: mph="+mph.intValue()+", seconds="+seconds.floatValue());
+```
 
 ## Using Codec on One or Multiple Threads <a name="thread"/>
 
