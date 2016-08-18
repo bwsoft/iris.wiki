@@ -24,7 +24,7 @@
     * [Get Values for a Field in a Group] (#getgroup)
 * [Using Codec on One or Multiple Threads] (#thread)
 * [Performance Consideration] (#performance)
-* [Compare Different SBE Codec] (#comparison)
+* [Compare Different SBE Codecs] (#comparison)
 
 The illustration of the usage of the codec is based upon [the sample SBE XML template](https://github.com/bwsoft/iris/blob/master/sample/src/main/resources/example-schema.xml). There is a brief [explanation](https://github.com/bwsoft/iris/wiki/Brief-Introduction-on-SBE) on this sample XML. One needs to be familiar with the XML template before continuing. 
 
@@ -360,7 +360,7 @@ Different threads can share the same SBEMessageSchema instance and process messa
 
 ## Performance Consideration <a name="performance"/>
 
-## Compare Different SBE Codec <a name="comparison"/>
+## Compare Different SBE Codecs <a name="comparison"/>
 
 There is also a good SBE codec provided by [RL-Logic] (https://github.com/real-logic). It is a message specific codec. A tool is used to generate a message specific encoder and decoder for every message in a SBE XML template. It posts a high performance both in encoding and decoding. However because of this nature, one has to be familiar with the naming convention for every message in order to use it. Specific code has to be written for different messages. No common type for the parsed results. In addition, because of its simplicity, there are also some special requirements that require a sequential handling on setting or getting values on/from certain fields. 
 
