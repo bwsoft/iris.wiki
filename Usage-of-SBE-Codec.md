@@ -354,7 +354,20 @@ For a group, one has to obtain its GroupObjectArray by calling getGroupArray(Fie
 
 ## Using Codec on One or Multiple Threads <a name="thread"/>
 
-### Performance Consideration <a name="performance"/>
+## Performance Consideration <a name="performance"/>
 
-### Compare Different SBE Codec <a name="comparison"/>
+## Compare Different SBE Codec <a name="comparison"/>
 
+There is also a good SBE codec provided by [RL-Logic] (https://github.com/real-logic). It is a message specific codec. A tool is used to generate a message specific encoder and decoder for every message in a SBE XML template. It posts a high performance both in encoding and decoding. However because of this nature, one has to be familiar with the naming convention for every message in order to use it. Specific code has to be written for different messages. No common type for the parsed results. In addition, because of its simplicity, there are also some special requirements that require a sequential handling on setting or getting values on/from certain fields. 
+
+It can be an issue in maintaining the generated code, especially during the update of a SBE XML template. Generated code has to be versioned and saved. Application developers have to be aware of the difference among different versions and their compatibility and carefully match the version between the upstream and downstream applications. It can be erroneous.
+
+To use an updated version of the generated code, it usually requires some change in the code such as a package name change on the generated code even though no other change is needed. It can also require a recompile and a redeployment. It can be an issue for operating a large distributed system.
+
+In addition, because of the lack of a common structure, one has to typically create one especially on the decoding side for handling multiple messages at the same time. Especially this can be a case for a message gateway that handles messages from different networks at the same time. It can be a costly development and maintenance effort. 
+
+The SBE codec in the current repository is attempting to address these challenges. It provides a common object, the _GroupObject_, that is common in accessing all fields in the message. It can be very convenient in handling different messages in the same way especially in a message gateway. No learning curve in handling different/updated messages. No generated code for different messages or message schemas. The only need is to provide a correct SBE XML template that is accessible via the classpath or file system by the codec. It can lower the development and maintenance cost. 
+
+This codec provides a decoder that is compatible in performance with RL Logic decoder. However on the encoding side, RL Logic encoder can be much faster because this encoder needs to do a byte shift using array copy when the content in a group or raw field is changed. But this encoder can be much faster than RL Logic encoder in modifying a message. It allows a change on individual fields without recomposing the entire message which RL Logic encoder cannot do.
+
+In general, the two codecs can compensate each other. One has to choose a right codec for different purposes. 
