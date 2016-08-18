@@ -354,6 +354,10 @@ For a group, one has to obtain its GroupObjectArray by calling getGroupArray(Fie
 
 ## Using Codec on One or Multiple Threads <a name="thread"/>
 
+The codec is designed to be garbage-less. Resources are thread local and re-used for every wrap or create call. A thread needs to complete the process of a message before it handles another one by a new wrap or create call. In a rare case, when a thread has to inter-process multiple messages at the same time, multiple SBEMessageSchema instances have to be created. Some memories can be wasted when doing this since each schema will have a duplicate copy of the same message definitions. Hence it can be better to avoid this usage.
+
+Different threads can share the same SBEMessageSchema instance and process messages concurrently. This can be needed in a use case when a gateway is handling messages received from different networks.
+
 ## Performance Consideration <a name="performance"/>
 
 ## Compare Different SBE Codec <a name="comparison"/>
