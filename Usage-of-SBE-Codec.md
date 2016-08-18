@@ -15,7 +15,7 @@
     * [Add/Delete a Row in a Repeating Group via GroupObjectArray] (#modifygroup)
     * [Get Values for Various Fields] (#getvalues)
         * [Get value from a number field] (#getnumberfield)
-        * [Get value from an enum field (#getenumfield)
+        * [Get value from an enum field] (#getenumfield)
         * [Get value from an array field] (#getarrayfield)
         * [Get value from a bitset field] (#getsetfield)
         * [Get value for a composite field] (#getcompositefield)
@@ -115,7 +115,7 @@ The main methods in GroupObject are
 There are other methods for better performance and convenient purpose. All setters and getters can be used simultaneously, that is, values can be retrieved while being set, or vice versa. It can be useful in a message gateway that is forwarding messages received to another network with some modifications. Refer to the [_GroupObject_](http://bwsoft.github.io/iris/doc/com/bwsoft/iris/message/GroupObject.html) API reference for more details. 
 
 <a name="setvalues"/>
-### Set Values For Various Fields
+#### Set Values For Various Fields
 
 ```
 		// create the SBE message for Car
@@ -137,7 +137,7 @@ There are other methods for better performance and convenient purpose. All sette
 		msgObj.setNumber(msgObj.getField((short) 3), BooleanType.TRUE.value()); 
 ```
 <a name="setenumfield"/>
-### Set up an enum
+#### Set up an enum
 ```
 /* Code continues from previous */		
 
@@ -145,7 +145,7 @@ There are other methods for better performance and convenient purpose. All sette
  		msgObj.setChar(msgObj.getField((short) 4),Model.C.value()); 
 ```
 <a name="setarrayfield"/>
-### Set up an array field
+#### Set up an array field
 ```
 /* Code continues from previous */		
 
@@ -158,7 +158,7 @@ There are other methods for better performance and convenient purpose. All sette
 		msgObj.setChars(msgObj.getField((short) 6), vehicleCode, 0, 6); 
 ```
 <a name="setsetfield"/>
-### Set up a bit set field
+#### Set up a bit set field
 ```
 /* Code continues from previous */		
 		
@@ -170,7 +170,7 @@ There are other methods for better performance and convenient purpose. All sette
 		msgObj.setByte(msgObj.getField((short) 7), value);
 ```
 <a name="setcompositefield"/>
-### Set up a composite field
+#### Set up a composite field
 ```
 /* Code continues from previous */		
 		
@@ -183,7 +183,7 @@ There are other methods for better performance and convenient purpose. All sette
 		msgObj.setChars(engine.getField((short) 3), manufactureCode, 0, 3); // Field: manufactureCode - the third field in the composite.
 ```
 <a name="setrawfield"/>
-### Set up a data, aka raw, field
+#### Set up a data, aka raw, field
 ```
 /* Code continues from previous */		
 
