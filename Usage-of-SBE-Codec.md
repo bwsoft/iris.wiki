@@ -34,11 +34,11 @@ A sample java code is available [here](https://github.com/bwsoft/iris/blob/maste
 ## Maven Dependency
 To use the codec, the following dependency needs to be added to the pom file
 ```
-  	<dependency>
-	  <groupId>com.bunny.iris</groupId>
+	<dependency>
+	  <groupId>com.github.bwsoft.iris</groupId>
 	  <artifactId>message</artifactId>
-	  <version>1.0-SNAPSHOT</version>
-   	</dependency>
+	  <version>1.0.0.0</version>
+	</dependency>
 ```
 
 <a name="introduction"/>
