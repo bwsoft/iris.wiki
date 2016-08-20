@@ -28,7 +28,7 @@
 
 The illustration of the usage of the codec is based upon [the sample SBE XML template](https://github.com/bwsoft/iris/blob/master/sample/src/main/resources/example-schema.xml). There is a brief [explanation](https://github.com/bwsoft/iris/wiki/Brief-Introduction-on-SBE) on this sample XML. One needs to be familiar with the XML template before continuing. 
 
-A sample java code is available [here](https://github.com/bwsoft/iris/blob/master/sample/src/main/java/com/bwsoft/iris/sample/Car.java). It demonstrates on how to create SBE message schema and use it to encode/decode a SBE message.
+A sample java code is available [here](https://github.com/bwsoft/iris/blob/master/sample/src/main/java/com/github/bwsoft/iris/sample/Car.java). It demonstrates on how to create SBE message schema and use it to encode/decode a SBE message.
 
 <a name="maven-dependency"/> 
 ## Maven Dependency
@@ -44,15 +44,15 @@ To use the codec, the following dependency needs to be added to the pom file
 <a name="introduction"/>
 ## Brief Introduction to the SBE Codec Structure
 
-The codec is structured to follow the SBE message structure. It contains a [_SBEMessageSchema_](http://bwsoft.github.io/iris/doc/com/bwsoft/iris/message/SBEMessageSchema.html) that defines a set of related messages. The structure of each message within a schema is described by an interface, [_Message_](http://bwsoft.github.io/iris/doc/com/bwsoft/iris/message/Message.html). A [_GroupObject_](http://bwsoft.github.io/iris/doc/com/bwsoft/iris/message/GroupObject.html) is introduced to access a section of a message to obtain/set values of fields. The  [_GroupObject_](http://bwsoft.github.io/iris/doc/com/bwsoft/iris/message/GroupObject.html) is created from a [_SBEMessageSchema_](http://bwsoft.github.io/iris/doc/com/bwsoft/iris/message/SBEMessageSchema.html) by wrapping an existing SBE message buffer or by creating an empty SBE message to a given java byte array or ByteBuffer.
+The codec is structured to follow the SBE message structure. It contains a [_SBEMessageSchema_](http://bwsoft.github.io/iris/doc/com/github/bwsoft/iris/message/SBEMessageSchema.html) that defines a set of related messages. The structure of each message within a schema is described by an interface, [_Message_](http://bwsoft.github.io/iris/doc/com/github/bwsoft/iris/message/Message.html). A [_GroupObject_](http://bwsoft.github.io/iris/doc/com/github/bwsoft/iris/message/GroupObject.html) is introduced to access a section of a message to obtain/set values of fields. The  [_GroupObject_](http://bwsoft.github.io/iris/doc/com/github/bwsoft/iris/message/GroupObject.html) is created from a [_SBEMessageSchema_](http://bwsoft.github.io/iris/doc/com/github/bwsoft/iris/message/SBEMessageSchema.html) by wrapping an existing SBE message buffer or by creating an empty SBE message to a given java byte array or ByteBuffer.
 
 The typical usage of the codec involves the following steps:
 
-1. load SBE XML template and discover all message definitions using [_SBEMessageSchema_](http://bwsoft.github.io/iris/doc/com/bwsoft/iris/message/SBEMessageSchema.html).
+1. load SBE XML template and discover all message definitions using [_SBEMessageSchema_](http://bwsoft.github.io/iris/doc/com/github/bwsoft/iris/message/SBEMessageSchema.html).
 
-2. use a wrap call from [_SBEMessageSchema_](http://bwsoft.github.io/iris/doc/com/bwsoft/iris/message/SBEMessageSchema.html) to wrap a java byte array or a ByteBuffer to obtain a [_GroupObject_](http://bwsoft.github.io/iris/doc/com/bwsoft/iris/message/GroupObject.html) to parse/modify an existing SBE meesage.
+2. use a wrap call from [_SBEMessageSchema_](http://bwsoft.github.io/iris/doc/com/github/bwsoft/iris/message/SBEMessageSchema.html) to wrap a java byte array or a ByteBuffer to obtain a [_GroupObject_](http://bwsoft.github.io/iris/doc/com/github/bwsoft/iris/message/GroupObject.html) to parse/modify an existing SBE meesage.
 
-2. or use a create call from [_SBEMessageSchema_](http://bwsoft.github.io/iris/doc/com/bwsoft/iris/message/SBEMessageSchema.html) to alternatively build a SBE message in a given java byte array or ByteBuffer. The create call returns a [_GroupObject_](http://bwsoft.github.io/iris/doc/com/bwsoft/iris/message/GroupObject.html) that is to set various fields in the message. 
+2. or use a create call from [_SBEMessageSchema_](http://bwsoft.github.io/iris/doc/com/github/bwsoft/iris/message/SBEMessageSchema.html) to alternatively build a SBE message in a given java byte array or ByteBuffer. The create call returns a [_GroupObject_](http://bwsoft.github.io/iris/doc/com/github/bwsoft/iris/message/GroupObject.html) that is to set various fields in the message. 
 
 <a name="schema"/>
 ## Create a SBE XML Template
@@ -96,7 +96,7 @@ To wrap an existing message, use
 
 ```
 
-At any moment, one can always obtain the JSON representation of the message definition and the message by using [MessageUtil](http://bwsoft.github.io/iris/doc/com/bwsoft/iris/util/MessageUtil.html). But be aware of the performance impact of these calls. They cannot be invoked in the mission critical section. 
+At any moment, one can always obtain the JSON representation of the message definition and the message by using [MessageUtil](http://bwsoft.github.io/iris/doc/com/github/bwsoft/iris/util/MessageUtil.html). But be aware of the performance impact of these calls. They cannot be invoked in the mission critical section. 
 
 ```
 		System.out.println("The message definition is: "+MessageUtil.toJsonString(msgObj.getDefinition()));
@@ -112,7 +112,7 @@ The main methods in GroupObject are
 * setNumbers/getNumbers - to set or obtain a number array to/from a number field
 * setBytes/getBytes - to set or obtain byte array to/from a field
 
-There are other methods for better performance and convenient purpose. All setters and getters can be used simultaneously, that is, values can be retrieved while being set, or vice versa. It can be useful in a message gateway that is forwarding messages received to another network with some modifications. Refer to the [_GroupObject_](http://bwsoft.github.io/iris/doc/com/bwsoft/iris/message/GroupObject.html) API reference for more details. 
+There are other methods for better performance and convenient purpose. All setters and getters can be used simultaneously, that is, values can be retrieved while being set, or vice versa. It can be useful in a message gateway that is forwarding messages received to another network with some modifications. Refer to the [_GroupObject_](http://bwsoft.github.io/iris/doc/com/github/bwsoft/iris/message/GroupObject.html) API reference for more details. 
 
 <a name="setvalues"/>
 #### Set Values For Various Fields
