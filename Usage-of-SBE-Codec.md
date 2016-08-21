@@ -24,6 +24,8 @@
     * [Get Values for a Field in a Group] (#getgroup)
 * [Using Codec on One or Multiple Threads] (#thread)
 * [Performance Consideration] (#performance)
+    * [Avoid Search for Field Definition] (#avoidsearch)
+    * [Avoid Creating Garbage in Using Byte Array] (#bytearray) 
 * [Compare Different SBE Codecs] (#comparison)
 
 The illustration of the usage of the codec is based upon [the sample SBE XML template](https://github.com/bwsoft/iris/blob/master/sample/src/main/resources/example-schema.xml). There is a brief [explanation](https://github.com/bwsoft/iris/wiki/Brief-Introduction-on-SBE) on this sample XML. One needs to be familiar with the XML template before continuing. 
@@ -359,6 +361,22 @@ The codec is designed to be garbage-less. Resources are thread local and re-used
 Different threads can share the same SBEMessageSchema instance and process messages concurrently. This can be needed in a use case when a gateway is handling messages received from different networks.
 
 ## Performance Consideration <a name="performance"/>
+### Avoid Search for Field Definition <a name="avoidsearch"/>
+
+### Avoid Creating Garbage in Using Byte Array <a name="bytearray"/>
+
+The codec does not provide a direct support on byte array. It leaves this as a choice for a user. Hence it needs to be careful on how to use the byte array while meeting the expectation of this codec. It is a recommendation always to obtain the byte array from a ByteBuffer to avoid an additional wrap on byte array which can create garbage. See below as an example
+
+```
+   ByteBuffer byteBuffer = ByteBuffer.allocate(1024);
+   byte[] byteArray = byteBuffer.array();
+   // do something to populate array such as receiving a SBE message from a network connection which is byte array based.
+   ......
+   // parse the ByteBuffer that contains the SBE message
+   GroupObject obj = schema.wrapSbeBuffer(byteBuffer, offset);
+```
+
+It needs to be aware that the codec does not manipulate the limit of the ByteBuffer. The limit can be set to the value of the buffer capacity when parsing or creating a SBE message. But the limit needs to be re-adjusted for other routines that depend upon a right limit value. See API doc on [message](http://bwsoft.github.io/iris/doc/com/github/bwsoft/iris/message/Message.html) for detail.  
 
 ## Compare Different SBE Codecs <a name="comparison"/>
 
