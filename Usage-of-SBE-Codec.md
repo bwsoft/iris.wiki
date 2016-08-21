@@ -363,6 +363,10 @@ Different threads can share the same SBEMessageSchema instance and process messa
 ## Performance Consideration <a name="performance"/>
 ### Avoid Search for Field Definition <a name="avoidsearch"/>
 
+The codec uses the offset value stored in the Field definition to retrieve/set a value in a field. This offset value is set during the initial creation of the Field definition for fixed size fields, or it is set during the wrap or create call for groups and raw fields. Hence it is very fast in retrieving or setting values. 
+
+However it is a HashMap lookup in obtaining the Field definition using either _getField(int id)_ or _getField(String name)_. It is a performance concern if this lookup is done millions of times during the day. It is recommended to cache the definition of fields if they are being used repeatedly. And one also can consider group the related fields together in a logic unit for better OO programming. See coding example [here] (https://github.com/bwsoft/iris/blob/master/sample/src/main/java/com/github/bwsoft/iris/sample/FuelFigures.java).
+
 ### Avoid Creating Garbage in Using Byte Array <a name="bytearray"/>
 
 The codec does not provide a direct support on byte array. It leaves this as a choice for a user. Hence it needs to be careful on how to use the byte array while meeting the expectation of this codec. It is a recommendation always to obtain the byte array from a ByteBuffer to avoid an additional wrap on byte array which can create garbage. See below as an example
