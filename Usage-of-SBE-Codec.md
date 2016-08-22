@@ -46,15 +46,15 @@ To use the codec, the following dependency needs to be added to the pom file
 <a name="introduction"/>
 ## Brief Introduction to the SBE Codec Structure
 
-The codec is structured to follow the SBE message structure. It contains a [_SBEMessageSchema_](http://bwsoft.github.io/iris/doc/com/github/bwsoft/iris/message/SBEMessageSchema.html) that defines a set of related messages. The structure of each message within a schema is described by an interface, [_Message_](http://bwsoft.github.io/iris/doc/com/github/bwsoft/iris/message/Message.html). A [_GroupObject_](http://bwsoft.github.io/iris/doc/com/github/bwsoft/iris/message/GroupObject.html) is introduced to access a section of a message to obtain/set values of fields. The  [_GroupObject_](http://bwsoft.github.io/iris/doc/com/github/bwsoft/iris/message/GroupObject.html) is created from a [_SBEMessageSchema_](http://bwsoft.github.io/iris/doc/com/github/bwsoft/iris/message/SBEMessageSchema.html) by wrapping an existing SBE message buffer or by creating an empty SBE message to a given java byte array or ByteBuffer.
+The codec is structured to follow the SBE message structure. It contains a [_SBEMessageSchema_](http://bwsoft.github.io/iris/doc/com/github/bwsoft/iris/message/SBEMessageSchema.html) that defines a set of related messages. The structure of each message within a schema is described by an interface, [_Message_](http://bwsoft.github.io/iris/doc/com/github/bwsoft/iris/message/Message.html). A [_GroupObject_](http://bwsoft.github.io/iris/doc/com/github/bwsoft/iris/message/GroupObject.html) is introduced to access a section of a message to obtain/set values of fields. The  [_GroupObject_](http://bwsoft.github.io/iris/doc/com/github/bwsoft/iris/message/GroupObject.html) is created from a [_SBEMessageSchema_](http://bwsoft.github.io/iris/doc/com/github/bwsoft/iris/message/SBEMessageSchema.html) by wrapping an existing SBE message buffer or by creating an empty SBE message to a given java ByteBuffer.
 
 The typical usage of the codec involves the following steps:
 
 1. load SBE XML template and discover all message definitions using [_SBEMessageSchema_](http://bwsoft.github.io/iris/doc/com/github/bwsoft/iris/message/SBEMessageSchema.html).
 
-2. use a wrap call from [_SBEMessageSchema_](http://bwsoft.github.io/iris/doc/com/github/bwsoft/iris/message/SBEMessageSchema.html) to wrap a java byte array or a ByteBuffer to obtain a [_GroupObject_](http://bwsoft.github.io/iris/doc/com/github/bwsoft/iris/message/GroupObject.html) to parse/modify an existing SBE meesage.
+2. use a wrap call from [_SBEMessageSchema_](http://bwsoft.github.io/iris/doc/com/github/bwsoft/iris/message/SBEMessageSchema.html) to wrap a ByteBuffer to obtain a [_GroupObject_](http://bwsoft.github.io/iris/doc/com/github/bwsoft/iris/message/GroupObject.html) to parse/modify an existing SBE meesage.
 
-2. or use a create call from [_SBEMessageSchema_](http://bwsoft.github.io/iris/doc/com/github/bwsoft/iris/message/SBEMessageSchema.html) to alternatively build a SBE message in a given java byte array or ByteBuffer. The create call returns a [_GroupObject_](http://bwsoft.github.io/iris/doc/com/github/bwsoft/iris/message/GroupObject.html) that is to set various fields in the message. 
+2. or use a create call from [_SBEMessageSchema_](http://bwsoft.github.io/iris/doc/com/github/bwsoft/iris/message/SBEMessageSchema.html) to alternatively build a SBE message in a given java ByteBuffer. The create call returns a [_GroupObject_](http://bwsoft.github.io/iris/doc/com/github/bwsoft/iris/message/GroupObject.html) that is to set various fields in the message. 
 
 <a name="schema"/>
 ## Create a SBE XML Template
